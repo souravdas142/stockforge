@@ -7,6 +7,7 @@ import java.util.Scanner;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
+@Deprecated(forRemoval = true)
 public class FileUtils {
 	
 	private static final Logger fLogger = LogManager.getLogger(FileUtils.class);
