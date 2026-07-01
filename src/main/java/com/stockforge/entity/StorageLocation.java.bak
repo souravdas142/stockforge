@@ -1,0 +1,159 @@
+package com.stockforge.entity;
+
+import java.time.LocalDateTime;
+import java.util.Objects;
+
+import org.hibernate.annotations.ColumnDefault;
+import org.hibernate.annotations.Generated;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "storage_location")
+public class StorageLocation {
+	
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	@Column(name = "storage_location_id",nullable = false, length = 50, unique = true)
+	private Long storageLocationId;
+	
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "warehouse_id", referencedColumnName = "warehouse_id", nullable = false)
+	private Warehouse warehouse;
+	
+	@Column(name = "storage_location_code",nullable = false, length = 100, unique = true)
+	private String storageLocationCode;
+	
+	@Column(name = "storage_location_name",nullable = false, length = 100, unique = true)
+	private String storageLocationName;
+	
+	@Column(name = "description",nullable = false, length = 255)
+	private String description;
+	
+	@Column(name = "is_active",nullable = false)
+	@Generated @ColumnDefault(value="true")
+	private Boolean isActive;
+	
+	@Column(name = "created_at",nullable = false)
+	private LocalDateTime createdAt;
+	
+	@Column(name = "created_at",nullable = false)
+	private LocalDateTime updatedAt;
+
+	public StorageLocation() {
+		super();
+	}
+
+	public StorageLocation(Long storageLocationId, Warehouse warehouse, String storageLocationCode,
+			String storageLocationName, String description, Boolean isActive, LocalDateTime createdAt,
+			LocalDateTime updatedAt) {
+		super();
+		this.storageLocationId = storageLocationId;
+		this.warehouse = warehouse;
+		this.storageLocationCode = storageLocationCode;
+		this.storageLocationName = storageLocationName;
+		this.description = description;
+		this.isActive = isActive;
+		this.createdAt = createdAt;
+		this.updatedAt = updatedAt;
+	}
+
+	public Long getStorageLocationId() {
+		return storageLocationId;
+	}
+
+	public void setStorageLocationId(Long storageLocationId) {
+		this.storageLocationId = storageLocationId;
+	}
+
+	public Warehouse getWarehouse() {
+		return warehouse;
+	}
+
+	public void setWarehouse(Warehouse warehouse) {
+		this.warehouse = warehouse;
+	}
+
+	public String getStorageLocationCode() {
+		return storageLocationCode;
+	}
+
+	public void setStorageLocationCode(String storageLocationCode) {
+		this.storageLocationCode = storageLocationCode;
+	}
+
+	public String getStorageLocationName() {
+		return storageLocationName;
+	}
+
+	public void setStorageLocationName(String storageLocationName) {
+		this.storageLocationName = storageLocationName;
+	}
+
+	public String getDescription() {
+		return description;
+	}
+
+	public void setDescription(String description) {
+		this.description = description;
+	}
+
+	public Boolean getIsActive() {
+		return isActive;
+	}
+
+	public void setIsActive(Boolean isActive) {
+		this.isActive = isActive;
+	}
+
+	public LocalDateTime getCreatedAt() {
+		return createdAt;
+	}
+
+	public void setCreatedAt(LocalDateTime createdAt) {
+		this.createdAt = createdAt;
+	}
+
+	public LocalDateTime getUpdatedAt() {
+		return updatedAt;
+	}
+
+	public void setUpdatedAt(LocalDateTime updatedAt) {
+		this.updatedAt = updatedAt;
+	}
+
+	@Override
+	public int hashCode() {
+		return Objects.hash(storageLocationId);
+	}
+
+	@Override
+	public boolean equals(Object obj) {
+		if (this == obj)
+			return true;
+		if (obj == null)
+			return false;
+		if (getClass() != obj.getClass())
+			return false;
+		StorageLocation other = (StorageLocation) obj;
+		return Objects.equals(storageLocationId, other.storageLocationId);
+	}
+
+	@Override
+	public String toString() {
+		return "StorageLocation [storageLocationId=" + storageLocationId + ", storageLocationCode="
+				+ storageLocationCode + ", storageLocationName=" + storageLocationName + ", description=" + description
+				+ ", isActive=" + isActive + ", createdAt=" + createdAt + ", updatedAt=" + updatedAt + "]";
+	}
+	
+	
+
+}

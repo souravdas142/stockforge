@@ -1,0 +1,117 @@
+package com.stockforge.entity;
+
+import java.math.BigDecimal;
+import java.util.Objects;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "purchase_order_item")
+public class PurchaseOrderItem {
+	
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	@Column(name = "purchase_order_item_id",nullable = false, unique = true)
+	private Long purchaseOrderItemId;
+	
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "purchase_order_id", referencedColumnName = "purchase_order_id", nullable = false)
+	private PurchaseOrder purchaseOrderId;
+	
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "product_id", referencedColumnName = "product_id", nullable = false)
+	private Product productId;
+	
+	@Column(name = "quantity",nullable = false)
+	private Long quantity;
+	
+	@Column(name = "purchase_price",nullable = false)
+	private BigDecimal purchasePrice;
+
+	public PurchaseOrderItem() {
+		super();
+	}
+
+	public PurchaseOrderItem(Long purchaseOrderItemId, PurchaseOrder purchaseOrderId, Product productId, Long quantity,
+			BigDecimal purchasePrice) {
+		super();
+		this.purchaseOrderItemId = purchaseOrderItemId;
+		this.purchaseOrderId = purchaseOrderId;
+		this.productId = productId;
+		this.quantity = quantity;
+		this.purchasePrice = purchasePrice;
+	}
+
+	public Long getPurchaseOrderItemId() {
+		return purchaseOrderItemId;
+	}
+
+	public void setPurchaseOrderItemId(Long purchaseOrderItemId) {
+		this.purchaseOrderItemId = purchaseOrderItemId;
+	}
+
+	public PurchaseOrder getPurchaseOrderId() {
+		return purchaseOrderId;
+	}
+
+	public void setPurchaseOrderId(PurchaseOrder purchaseOrderId) {
+		this.purchaseOrderId = purchaseOrderId;
+	}
+
+	public Product getProductId() {
+		return productId;
+	}
+
+	public void setProductId(Product productId) {
+		this.productId = productId;
+	}
+
+	public Long getQuantity() {
+		return quantity;
+	}
+
+	public void setQuantity(Long quantity) {
+		this.quantity = quantity;
+	}
+
+	public BigDecimal getPurchasePrice() {
+		return purchasePrice;
+	}
+
+	public void setPurchasePrice(BigDecimal purchasePrice) {
+		this.purchasePrice = purchasePrice;
+	}
+
+	@Override
+	public int hashCode() {
+		return Objects.hash(purchaseOrderItemId);
+	}
+
+	@Override
+	public boolean equals(Object obj) {
+		if (this == obj)
+			return true;
+		if (obj == null)
+			return false;
+		if (getClass() != obj.getClass())
+			return false;
+		PurchaseOrderItem other = (PurchaseOrderItem) obj;
+		return Objects.equals(purchaseOrderItemId, other.purchaseOrderItemId);
+	}
+
+	@Override
+	public String toString() {
+		return "PurchaseOrderItem [purchaseOrderItemId=" + purchaseOrderItemId + ", quantity=" + quantity
+				+ ", purchasePrice=" + purchasePrice + "]";
+	}
+	
+	
+}
