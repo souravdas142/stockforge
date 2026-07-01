@@ -14,9 +14,9 @@ public class Initializer implements ServletContextListener {
 	
 	@Override
 	public void contextInitialized(ServletContextEvent sce) {
-		ServletContext sc = sce.getServletContext();
+		ServletContext servletContext = sce.getServletContext();
 		logger.info("Initializing the app");
 		
-		sc.setAttribute("logger", logger);
+		servletContext.setAttribute("logger", logger);
 	}
 }
