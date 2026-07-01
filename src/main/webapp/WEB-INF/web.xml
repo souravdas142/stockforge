@@ -8,7 +8,7 @@
     xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/jakarta.ee http://xmlns.jcp.org/xml/ns/jakarta.ee/web-app_6_0.xsd">
   <display-name>Archetype Created Web Application</display-name>
 
-	<--
+	<!--
 
 	  Instructions
 
