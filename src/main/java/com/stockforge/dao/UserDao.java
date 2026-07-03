@@ -18,6 +18,26 @@ public class UserDao {
 
 	}
 	
+	public boolean persist(AppUser user) {
+
+		SessionFactory sessionFactory = HibernateConfig.getSessionFactory();
+
+		try (Session session = sessionFactory.openSession()) {
+
+			session.beginTransaction();
+			session.persist(user);
+			session.getTransaction().commit();
+			logger.debug("User '{}' persisted successfully.", user.getUsername());
+
+			return true;
+
+		}
+		catch (Exception e) {
+
+			logger.error("Unable to persist user '{}'.", user.getUsername(), e);
+			throw new DatabaseException("Failed to persist user.", e);
+		}
+	}
 	
 	public AppUser findByEmail(String email) {
 		
