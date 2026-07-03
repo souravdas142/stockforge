@@ -4,17 +4,13 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>Insert title here</title>
+<title>about</title>
 </head>
 <body>
+<br> <br>
+about StockForge <br>
 
-<form action="Wellcome" method="get">
-
-<input type = "submit">
-
-
-
-</form>
+<br><br>
 
 </body>
 </html>
