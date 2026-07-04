@@ -53,7 +53,7 @@ public class LoginServlet extends HttpServlet {
             }
 
             logger.info("User '{}' logged in successfully.", user.getUsername());
-            resp.sendRedirect("wellcome.jsp");
+            resp.sendRedirect("welcome.jsp");
 
         }
         catch (AuthenticationException e) {

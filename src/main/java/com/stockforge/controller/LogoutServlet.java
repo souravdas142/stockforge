@@ -17,10 +17,9 @@ import jakarta.servlet.http.HttpSession;
 public class LogoutServlet extends HttpServlet {
 
 	private static final Logger logger = LogManager.getLogger(LogoutServlet.class);
-
-	@Override
-	protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-
+	
+	private void doServe(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+		
 		HttpSession session = req.getSession(false);
 
 		if (session != null) {
@@ -39,5 +38,19 @@ public class LogoutServlet extends HttpServlet {
 		resp.addCookie(cookie);
 
 		resp.sendRedirect("login.jsp");
+	}
+	
+	@Override
+	protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+		
+		doServe(req,resp);
+		
+	}
+
+	@Override
+	protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+
+		doServe(req,resp);
+		
 	}
 }

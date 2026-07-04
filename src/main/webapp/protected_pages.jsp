@@ -11,9 +11,9 @@
 <br><br>
 common pages: &nbsp;&nbsp;&nbsp;
 
-<a href="product.jsp">product</a> &nbsp;&nbsp;&nbsp;&nbsp;
-<a href="suppliers.jsp">suppliers</a> &nbsp;&nbsp;&nbsp;&nbsp;
-<a href="inventors.jsp">inventors</a> &nbsp;&nbsp;&nbsp;&nbsp;
+<a href="product">product</a> &nbsp;&nbsp;&nbsp;&nbsp;
+<a href="supplier.jsp">suppliers</a> &nbsp;&nbsp;&nbsp;&nbsp;
+<a href="inventory.jsp">inventors</a> &nbsp;&nbsp;&nbsp;&nbsp;
 <a href="purchase-order.jsp">purchase-order</a> &nbsp;&nbsp;&nbsp;&nbsp;
 <a href="about.jsp">about</a> &nbsp;&nbsp;&nbsp;&nbsp;
 <a href="logout.jsp">logout</a> &nbsp;&nbsp;&nbsp;&nbsp;
